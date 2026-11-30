@@ -1,0 +1,21 @@
+uuu_version 1.2.39
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# padding so the decompressed stream is longer than one 512-byte tar header
+# test
+SDP: boot -f flash.bin
+FB: ucmd setenv x @UUU_FUZZ_VAR@
+FB: flash -raw2sparse all img.bin
+FB: write -f img.bin -format "mmc write $loadaddr @off @size"
+FB: done
+CFG: FB: -vid 0x1fc9 -pid 0x0152
+@ FB: ucmd echo @UUU_FUZZ_VAR@
+FB: if @UUU_FUZZ_VAR@ == fuzzvalue then FB: done
+FBK: ucp a.bin t:/tmp/a
+SDPS: boot -f flash.bin -offset 0x1000
+SDPV: write -f flash.bin -skipspl -offset 0x10000

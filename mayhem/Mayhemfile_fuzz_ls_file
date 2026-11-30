@@ -1,0 +1,13 @@
+project: savantenvs/mfgtools
+target: fuzz_ls_file
+
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/fuzz_ls_file
+    libfuzzer: true
+    timeout: 10
+    env:
+      MFUZZ_COMPAT_LEVEL: '1'
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_ls_file/testsuite
